@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ==========================================================================
+   NODRA Platform — Design Tokens
+   Fonte única de verdade. Ver /README.md para as regras de uso.
+   ========================================================================== */
+@theme {
+  /* ---- brand hues ---- */
+  --color-lime: #C6FF00;
+  --color-lime-hover: #B2E600;
+  --color-lime-active: #9CCB00;
+  --color-purple: #7A2BFF;
+  --color-purple-hover: #6620E0;
+  --color-purple-active: #4A12B0;
+  --color-purple-soft: #B39DFF;
+  --color-petroleum: #0E2A2B;
+
+  /* ---- neutral ramp (warm, cream-biased — não cinza puro) ---- */
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #FBF7EC;
+  --color-neutral-100: #F3ECD9;
+  --color-neutral-200: #E8DFC7;
+  --color-neutral-300: #CFC7B4;
+  --color-neutral-400: #ADA594;
+  --color-neutral-500: #8A8374;
+  --color-neutral-600: #6E6A5E;
+  --color-neutral-700: #4A473F;
+  --color-neutral-800: #2A2A2A;
+  --color-neutral-900: #14171A;
+  --color-neutral-950: #0B0D0E;
+
+  /* ---- semantic (default / foreground / background / border) ---- */
+  --color-success: #35D07F;
+  --color-success-fg: #7BE8AA;
+  --color-success-bg: rgba(53,208,127,.12);
+  --color-success-border: rgba(53,208,127,.4);
+  --color-warning: #E8A33D;
+  --color-warning-fg: #F4C580;
+  --color-warning-bg: rgba(232,163,61,.12);
+  --color-warning-border: rgba(232,163,61,.4);
+  --color-error: #FF4D6D;
+  --color-error-fg: #FF8FA3;
+  --color-error-bg: rgba(255,77,109,.12);
+  --color-error-border: rgba(255,77,109,.4);
+  --color-info: #B39DFF;
+  --color-info-fg: #CFC0FF;
+  --color-info-bg: rgba(122,43,255,.14);
+  --color-info-border: rgba(122,43,255,.4);
+
+  /* ---- interface (dark mode = padrão do produto) ---- */
+  --color-bg-primary: #0B0D0E;
+  --color-bg-secondary: #111417;
+  --color-bg-tertiary: #0E2A2B;
+  --color-surface-primary: #14171A;
+  --color-surface-secondary: #1A1E22;
+  --color-surface-elevated: #20242A;
+  --color-fg-primary: #F3ECD9;
+  --color-fg-secondary: rgba(243,236,217,.64);
+  --color-fg-muted: rgba(243,236,217,.38);
+  --color-border-default: rgba(243,236,217,.12);
+  --color-border-strong: rgba(243,236,217,.24);
+  --color-border-subtle: rgba(243,236,217,.06);
+  --color-interactive-primary: #C6FF00;
+
+  /* ---- typography ---- */
+  --font-display: 'Archivo', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* ---- radius (spacing scale usa o default do Tailwind: 4px = 1) ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+
+  /* ---- elevation ---- */
+  --shadow-e2: 0 2px 8px rgba(0,0,0,.4);
+  --shadow-e3: 0 8px 24px rgba(0,0,0,.5);
+  --shadow-e4: 0 24px 64px rgba(0,0,0,.6);
+  --shadow-offset: 4px 4px 0 var(--color-neutral-950);
+
+  /* ---- motion ---- */
+  --ease-standard: cubic-bezier(.2,.8,.2,1);
+  --ease-enter: cubic-bezier(0,0,.2,1);
+  --ease-exit: cubic-bezier(.4,0,1,1);
+  --default-transition-duration: 120ms;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    background: var(--color-bg-primary);
+    color: var(--color-fg-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-lime); color: var(--color-neutral-950); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+}
+
+@keyframes nodra-pulse {
+  0%, 60%, 100% { opacity: .25; }
+  30% { opacity: 1; }
+}
+@keyframes nodra-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
